@@ -167,7 +167,7 @@
 		"posttest": "npm run lint",
 		"lint": "eslint --fix ./src ./test",
 		"clean": "find src/ -type d -name 'dist' -exec rm -rf {} +",
-		"updatemd": "oclif readme --multi && find docs -type f -name '*.md' -exec sed -i '' 's/\\.ts/\\.js/g' {} +",
+		"updatemd": "oclif readme --multi && find docs -type f -name '*.md' -exec perl -pi -e 's/\\.ts/\\.js/g' {} +",
 		"postinstall": "node ./src/postinstall.js",
 		"prepack": "oclif manifest && npm run updatemd",
 		"postpack": "rm -f oclif.manifest.json && npm install",
