@@ -93,7 +93,7 @@ EXAMPLES
   $ box shuttle:discovered-subjects --job-id 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/discovered-subjects/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/discovered-subjects/index.js)_
+_See code: [src/commands/shuttle/discovered-subjects/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/discovered-subjects/index.js)_
 
 ## `box shuttle:discovered-subjects:list`
 
@@ -174,7 +174,7 @@ EXAMPLES
   $ box shuttle:job-schedules --job-id 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/job-schedules/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/job-schedules/index.js)_
+_See code: [src/commands/shuttle/job-schedules/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/job-schedules/index.js)_
 
 ## `box shuttle:job-schedules:create`
 
@@ -237,7 +237,7 @@ EXAMPLES
   $ box shuttle:job-schedules:create --job-id 6a3ba68e810d9156194530a1 --run-mode simulation --state paused --trigger-type by_job --triggered-by-job-id 6a3ba68e810d9156194530a2 --last-run-condition on_success
 ```
 
-_See code: [src/commands/shuttle/job-schedules/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/job-schedules/create.js)_
+_See code: [src/commands/shuttle/job-schedules/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/job-schedules/create.js)_
 
 ## `box shuttle:job-schedules:delete ID`
 
@@ -273,7 +273,7 @@ EXAMPLES
   $ box shuttle:job-schedules:delete 7c1ba68e810d9156194530b2
 ```
 
-_See code: [src/commands/shuttle/job-schedules/delete.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/job-schedules/delete.js)_
+_See code: [src/commands/shuttle/job-schedules/delete.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/job-schedules/delete.js)_
 
 ## `box shuttle:job-schedules:get ID`
 
@@ -309,7 +309,7 @@ EXAMPLES
   $ box shuttle:job-schedules:get 7c1ba68e810d9156194530b2
 ```
 
-_See code: [src/commands/shuttle/job-schedules/get.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/job-schedules/get.js)_
+_See code: [src/commands/shuttle/job-schedules/get.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/job-schedules/get.js)_
 
 ## `box shuttle:job-schedules:list`
 
@@ -455,7 +455,7 @@ EXAMPLES
   $ box shuttle:job-schedules:update 7c1ba68e810d9156194530b2 --state paused --trigger-type by_time --start-at 2030-01-01T09:00:00 --time-zone Europe/Warsaw --repeat weekdays
 ```
 
-_See code: [src/commands/shuttle/job-schedules/update.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/job-schedules/update.js)_
+_See code: [src/commands/shuttle/job-schedules/update.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/job-schedules/update.js)_
 
 ## `box shuttle:jobs`
 
@@ -497,7 +497,7 @@ EXAMPLES
   $ box shuttle:jobs --max-items 50
 ```
 
-_See code: [src/commands/shuttle/jobs/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/index.js)_
+_See code: [src/commands/shuttle/jobs/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/index.js)_
 
 ## `box shuttle:jobs:create NAME`
 
@@ -624,7 +624,7 @@ EXAMPLES
   $ box shuttle:jobs:create "Finance migration" --job-type transfer --source-system-id 6a315c0754833bfc5df067bf --tag finance --account-mapping-enabled --permission-conflict-strategy warn_permissions_conflicts --max-file-versions 10 --no-overwrite-enabled
 ```
 
-_See code: [src/commands/shuttle/jobs/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/create.js)_
+_See code: [src/commands/shuttle/jobs/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/create.js)_
 
 ## `box shuttle:jobs:delete ID`
 
@@ -660,7 +660,7 @@ EXAMPLES
   $ box shuttle:jobs:delete 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/jobs/delete.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/delete.js)_
+_See code: [src/commands/shuttle/jobs/delete.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/delete.js)_
 
 ## `box shuttle:jobs:get ID`
 
@@ -696,7 +696,7 @@ EXAMPLES
   $ box shuttle:jobs:get 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/jobs/get.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/get.js)_
+_See code: [src/commands/shuttle/jobs/get.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/get.js)_
 
 ## `box shuttle:jobs:list`
 
@@ -774,7 +774,7 @@ EXAMPLES
   $ box shuttle:jobs:prepare-migration 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/jobs/prepare-migration.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/prepare-migration.js)_
+_See code: [src/commands/shuttle/jobs/prepare-migration.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/prepare-migration.js)_
 
 ## `box shuttle:jobs:start ID`
 
@@ -817,7 +817,7 @@ EXAMPLES
   $ box shuttle:jobs:start 6a3ba68e810d9156194530a1 --mode transfer
 ```
 
-_See code: [src/commands/shuttle/jobs/start.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/start.js)_
+_See code: [src/commands/shuttle/jobs/start.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/start.js)_
 
 ## `box shuttle:jobs:stop ID`
 
@@ -853,7 +853,7 @@ EXAMPLES
   $ box shuttle:jobs:stop 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/jobs/stop.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/stop.js)_
+_See code: [src/commands/shuttle/jobs/stop.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/stop.js)_
 
 ## `box shuttle:jobs:update ID`
 
@@ -988,7 +988,7 @@ EXAMPLES
   $ box shuttle:jobs:update 6a3ba68e810d9156194530a1 --tag finance --tag q3 --clear-max-file-versions --no-deletions-mirrored
 ```
 
-_See code: [src/commands/shuttle/jobs/update.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/jobs/update.js)_
+_See code: [src/commands/shuttle/jobs/update.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/jobs/update.js)_
 
 ## `box shuttle:mapping-errors`
 
@@ -1030,7 +1030,7 @@ EXAMPLES
   $ box shuttle:mapping-errors --job-id 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/mapping-errors/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/mapping-errors/index.js)_
+_See code: [src/commands/shuttle/mapping-errors/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/mapping-errors/index.js)_
 
 ## `box shuttle:mapping-errors:list`
 
@@ -1125,7 +1125,7 @@ EXAMPLES
   $ box shuttle:path-entries --job-id 6a3ba68e810d9156194530a1 --side source --path /finance --account-email user@example.com
 ```
 
-_See code: [src/commands/shuttle/path-entries/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/path-entries/index.js)_
+_See code: [src/commands/shuttle/path-entries/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/path-entries/index.js)_
 
 ## `box shuttle:path-entries:list`
 
@@ -1218,7 +1218,7 @@ EXAMPLES
   $ box shuttle:path-mapping-imports:create --job-id 6a3ba68e810d9156194530a1 --file-id 12345
 ```
 
-_See code: [src/commands/shuttle/path-mapping-imports/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/path-mapping-imports/create.js)_
+_See code: [src/commands/shuttle/path-mapping-imports/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/path-mapping-imports/create.js)_
 
 ## `box shuttle:path-mappings`
 
@@ -1259,7 +1259,7 @@ EXAMPLES
   $ box shuttle:path-mappings --job-id 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/path-mappings/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/path-mappings/index.js)_
+_See code: [src/commands/shuttle/path-mappings/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/path-mappings/index.js)_
 
 ## `box shuttle:path-mappings:create`
 
@@ -1327,7 +1327,7 @@ EXAMPLES
   $ box shuttle:path-mappings:create --job-id 6a3ba68e810d9156194530a1 --source-type shared_space --source-space "Team Drive" --source-path /archive --path-skipped
 ```
 
-_See code: [src/commands/shuttle/path-mappings/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/path-mappings/create.js)_
+_See code: [src/commands/shuttle/path-mappings/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/path-mappings/create.js)_
 
 ## `box shuttle:path-mappings:delete ID`
 
@@ -1363,7 +1363,7 @@ EXAMPLES
   $ box shuttle:path-mappings:delete 6a3ba7a24ea17bc9461eeacd
 ```
 
-_See code: [src/commands/shuttle/path-mappings/delete.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/path-mappings/delete.js)_
+_See code: [src/commands/shuttle/path-mappings/delete.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/path-mappings/delete.js)_
 
 ## `box shuttle:path-mappings:get ID`
 
@@ -1399,7 +1399,7 @@ EXAMPLES
   $ box shuttle:path-mappings:get 6a3ba7a24ea17bc9461eeacd
 ```
 
-_See code: [src/commands/shuttle/path-mappings/get.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/path-mappings/get.js)_
+_See code: [src/commands/shuttle/path-mappings/get.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/path-mappings/get.js)_
 
 ## `box shuttle:path-mappings:list`
 
@@ -1512,7 +1512,7 @@ EXAMPLES
   $ box shuttle:path-mappings:update 6a3ba7a24ea17bc9461eeacd --target-type account --target-path /Finance/2026 --target-account-id 11111
 ```
 
-_See code: [src/commands/shuttle/path-mappings/update.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/path-mappings/update.js)_
+_See code: [src/commands/shuttle/path-mappings/update.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/path-mappings/update.js)_
 
 ## `box shuttle:reports`
 
@@ -1554,7 +1554,7 @@ EXAMPLES
   $ box shuttle:reports --run-id 6a3ba68e810d9156194530a1:42
 ```
 
-_See code: [src/commands/shuttle/reports/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/reports/index.js)_
+_See code: [src/commands/shuttle/reports/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/reports/index.js)_
 
 ## `box shuttle:reports:create`
 
@@ -1604,7 +1604,7 @@ EXAMPLES
   $ box shuttle:reports:create --run-id 6a3ba68e810d9156194530a1:42 --format csv --section source_users --users-scope all
 ```
 
-_See code: [src/commands/shuttle/reports/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/reports/create.js)_
+_See code: [src/commands/shuttle/reports/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/reports/create.js)_
 
 ## `box shuttle:reports:get ID`
 
@@ -1642,7 +1642,7 @@ EXAMPLES
   $ box shuttle:reports:get 6a3ba8d14f2c91e8370b4d12
 ```
 
-_See code: [src/commands/shuttle/reports/get.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/reports/get.js)_
+_See code: [src/commands/shuttle/reports/get.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/reports/get.js)_
 
 ## `box shuttle:reports:list`
 
@@ -1723,7 +1723,7 @@ EXAMPLES
   $ box shuttle:runs --job-id 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/runs/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/runs/index.js)_
+_See code: [src/commands/shuttle/runs/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/runs/index.js)_
 
 ## `box shuttle:runs:get ID`
 
@@ -1760,7 +1760,7 @@ EXAMPLES
   $ box shuttle:runs:get 6a3ba68e810d9156194530a1:42
 ```
 
-_See code: [src/commands/shuttle/runs/get.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/runs/get.js)_
+_See code: [src/commands/shuttle/runs/get.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/runs/get.js)_
 
 ## `box shuttle:runs:list`
 
@@ -1845,7 +1845,7 @@ EXAMPLES
   $ box shuttle:subject-mapping-imports:create --job-id 6a3ba68e810d9156194530a1 --file-id 12345
 ```
 
-_See code: [src/commands/shuttle/subject-mapping-imports/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/subject-mapping-imports/create.js)_
+_See code: [src/commands/shuttle/subject-mapping-imports/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/subject-mapping-imports/create.js)_
 
 ## `box shuttle:subject-mappings`
 
@@ -1886,7 +1886,7 @@ EXAMPLES
   $ box shuttle:subject-mappings --job-id 6a3ba68e810d9156194530a1
 ```
 
-_See code: [src/commands/shuttle/subject-mappings/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/subject-mappings/index.js)_
+_See code: [src/commands/shuttle/subject-mappings/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/subject-mappings/index.js)_
 
 ## `box shuttle:subject-mappings:create`
 
@@ -1934,7 +1934,7 @@ EXAMPLES
   $ box shuttle:subject-mappings:create --job-id 6a3ba68e810d9156194530a1 --discovered-subject-id 6a3ba7a24ea17bc9461eeacf --subject-skipped
 ```
 
-_See code: [src/commands/shuttle/subject-mappings/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/subject-mappings/create.js)_
+_See code: [src/commands/shuttle/subject-mappings/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/subject-mappings/create.js)_
 
 ## `box shuttle:subject-mappings:delete ID`
 
@@ -1970,7 +1970,7 @@ EXAMPLES
   $ box shuttle:subject-mappings:delete 6a3ba7a24ea17bc9461eeace
 ```
 
-_See code: [src/commands/shuttle/subject-mappings/delete.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/subject-mappings/delete.js)_
+_See code: [src/commands/shuttle/subject-mappings/delete.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/subject-mappings/delete.js)_
 
 ## `box shuttle:subject-mappings:get ID`
 
@@ -2006,7 +2006,7 @@ EXAMPLES
   $ box shuttle:subject-mappings:get 6a3ba7a24ea17bc9461eeace
 ```
 
-_See code: [src/commands/shuttle/subject-mappings/get.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/subject-mappings/get.js)_
+_See code: [src/commands/shuttle/subject-mappings/get.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/subject-mappings/get.js)_
 
 ## `box shuttle:subject-mappings:list`
 
@@ -2093,7 +2093,7 @@ EXAMPLES
   $ box shuttle:subject-mappings:update 6a3ba7a24ea17bc9461eeace --subject-skipped --clear-target
 ```
 
-_See code: [src/commands/shuttle/subject-mappings/update.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/subject-mappings/update.js)_
+_See code: [src/commands/shuttle/subject-mappings/update.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/subject-mappings/update.js)_
 
 ## `box shuttle:systems`
 
@@ -2133,7 +2133,7 @@ EXAMPLES
   $ box shuttle:systems
 ```
 
-_See code: [src/commands/shuttle/systems/index.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/systems/index.js)_
+_See code: [src/commands/shuttle/systems/index.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/systems/index.js)_
 
 ## `box shuttle:systems:create NAME`
 
@@ -2173,7 +2173,7 @@ EXAMPLES
   $ box shuttle:systems:create "Finance file server" --system-type windows
 ```
 
-_See code: [src/commands/shuttle/systems/create.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/systems/create.js)_
+_See code: [src/commands/shuttle/systems/create.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/systems/create.js)_
 
 ## `box shuttle:systems:delete ID`
 
@@ -2209,7 +2209,7 @@ EXAMPLES
   $ box shuttle:systems:delete 6a315c0754833bfc5df067bf
 ```
 
-_See code: [src/commands/shuttle/systems/delete.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/systems/delete.js)_
+_See code: [src/commands/shuttle/systems/delete.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/systems/delete.js)_
 
 ## `box shuttle:systems:get ID`
 
@@ -2245,7 +2245,7 @@ EXAMPLES
   $ box shuttle:systems:get 6a315c0754833bfc5df067bf
 ```
 
-_See code: [src/commands/shuttle/systems/get.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/systems/get.js)_
+_See code: [src/commands/shuttle/systems/get.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/systems/get.js)_
 
 ## `box shuttle:systems:issue-registration-token ID`
 
@@ -2282,7 +2282,7 @@ EXAMPLES
   $ box shuttle:systems:issue-registration-token 6a315c0754833bfc5df067bf
 ```
 
-_See code: [src/commands/shuttle/systems/issue-registration-token.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/systems/issue-registration-token.js)_
+_See code: [src/commands/shuttle/systems/issue-registration-token.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/systems/issue-registration-token.js)_
 
 ## `box shuttle:systems:list`
 
@@ -2357,4 +2357,4 @@ EXAMPLES
   $ box shuttle:systems:update 6a315c0754833bfc5df067bf --name "Finance file server 2"
 ```
 
-_See code: [src/commands/shuttle/systems/update.js](https://github.com/box/boxcli/blob/v4.10.1/src/commands/shuttle/systems/update.js)_
+_See code: [src/commands/shuttle/systems/update.js](https://github.com/box/boxcli/blob/v4.11.0/src/commands/shuttle/systems/update.js)_

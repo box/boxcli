@@ -7,9 +7,11 @@ class ShuttleJobsStartCommand extends BoxCommand {
 	async run() {
 		const { flags, args } = await this.parse(ShuttleJobsStartCommand);
 
-		await (Object.hasOwn(flags, 'mode') ? this.tsClient.shuttle.createShuttleJobStartV2026R0(args.id, {
-				requestBody: { mode: flags.mode },
-			}) : this.tsClient.shuttle.createShuttleJobStartV2026R0(args.id));
+		await (Object.hasOwn(flags, 'mode')
+			? this.tsClient.shuttle.createShuttleJobStartV2026R0(args.id, {
+					requestBody: { mode: flags.mode },
+				})
+			: this.tsClient.shuttle.createShuttleJobStartV2026R0(args.id));
 		this.info(`Accepted start of shuttle job ${args.id}`);
 	}
 }
