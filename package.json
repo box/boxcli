@@ -159,6 +159,9 @@
 			"github": {
 				"owner": "box",
 				"repo": "boxcli"
+			},
+			"node": {
+				"version": "22.23.4"
 			}
 		}
 	},
