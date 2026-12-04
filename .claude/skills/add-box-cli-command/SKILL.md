@@ -152,11 +152,7 @@ Write the minimum command code. Code that two or more commands of the topic shar
 npm run updatemd
 ```
 
-Run `updatemd` whenever description, examples, flags, args, aliases, or command registration changed, unless the run cannot execute commands (see "Ask the user"). It runs `oclif readme --multi` and then fixes the `.ts` links that oclif writes back to `.js`, so always use the npm script. Its `sed -i ''` is macOS syntax. On Linux, run the same two steps with GNU sed:
-
-```bash
-./node_modules/.bin/oclif readme --multi && find docs -type f -name '*.md' -exec sed -i 's/\.ts/\.js/g' {} +
-```
+Run `updatemd` whenever description, examples, flags, args, aliases, or command registration changed, unless the run cannot execute commands (see "Ask the user"). It runs `oclif readme --multi` and then fixes the `.ts` links that oclif writes back to `.js`, so always use the npm script.
 
 Keep the diff to the topic's `docs/*.md` and `README.md`, and restore other regenerated files with `git checkout -- <file>`. For a new top-level topic, see "New topic" in [references/command-patterns.md](references/command-patterns.md).
 
