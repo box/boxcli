@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.11.0](https://github.com/box/boxcli/compare/v4.10.1...v4.11.0) (2026-12-04)
+
+
+### New Features and Enhancements
+
+* add collections commands ([#743](https://github.com/box/boxcli/issues/743)) ([b26d4ae](https://github.com/box/boxcli/commit/b26d4ae546d2af0a0bc3b657acef6dfb13aba8be))
+* add shuttle commands ([#750](https://github.com/box/boxcli/issues/750)) ([7714398](https://github.com/box/boxcli/commit/7714398ec2416596c19a617da012310e0643fd38))
+
+### Bug Fixes
+
+* make updatemd script portable to Linux ([#755](https://github.com/box/boxcli/issues/755)) ([412048a](https://github.com/box/boxcli/commit/412048a9e2d13ac9c4e96778418d7b7b337ef8b8))
+* run test chains that never executed and await `runUpdate` in `update` ([#731](https://github.com/box/boxcli/issues/731)) ([8e1cecf](https://github.com/box/boxcli/commit/8e1cecf03dbce123801b18d62fa113df64b94a5d))
+
 ### [4.10.1](https://github.com/box/boxcli/compare/v4.10.0...v4.10.1) (2026-09-16)
 
 
