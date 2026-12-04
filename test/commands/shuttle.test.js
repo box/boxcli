@@ -31,7 +31,12 @@ describe('Shuttle', function () {
 				.reply(200, response)
 		)
 			.stdout()
-			.command(['shuttle:jobs', '--max-items=10', '--json', '--token=test'])
+			.command([
+				'shuttle:jobs',
+				'--max-items=10',
+				'--json',
+				'--token=test',
+			])
 			.it('lists shuttle jobs', (context) => {
 				assert.deepEqual(JSON.parse(context.stdout), response.entries);
 			});
@@ -275,17 +280,22 @@ describe('Shuttle', function () {
 		)
 			.stderr()
 			.command(['shuttle:jobs:prepare-migration', JOB_ID, '--token=test'])
-			.it('requests migration preparation of a shuttle job', (context) => {
-				assert.equal(
-					context.stderr,
-					`Accepted prepare migration of shuttle job ${JOB_ID}${os.EOL}`
-				);
-			});
+			.it(
+				'requests migration preparation of a shuttle job',
+				(context) => {
+					assert.equal(
+						context.stderr,
+						`Accepted prepare migration of shuttle job ${JOB_ID}${os.EOL}`
+					);
+				}
+			);
 	});
 
 	describe('shuttle:jobs:start', function () {
 		test.nock(TEST_API_ROOT, (api) =>
-			api.post(`/2.0/shuttle_jobs/${JOB_ID}/start`, isEmptyBody).reply(202)
+			api
+				.post(`/2.0/shuttle_jobs/${JOB_ID}/start`, isEmptyBody)
+				.reply(202)
 		)
 			.stderr()
 			.command(['shuttle:jobs:start', JOB_ID, '--token=test'])
@@ -1653,7 +1663,9 @@ describe('Shuttle', function () {
 
 		test.nock(TEST_API_ROOT, (api) =>
 			api
-				.post(`/2.0/shuttle_systems/${SYSTEM_ID}/issue_registration_token`)
+				.post(
+					`/2.0/shuttle_systems/${SYSTEM_ID}/issue_registration_token`
+				)
 				.reply(200, response)
 		)
 			.stdout()
@@ -1663,8 +1675,11 @@ describe('Shuttle', function () {
 				'--json',
 				'--token=test',
 			])
-			.it('issues a registration token for a shuttle system', (context) => {
-				assert.deepEqual(JSON.parse(context.stdout), response);
-			});
+			.it(
+				'issues a registration token for a shuttle system',
+				(context) => {
+					assert.deepEqual(JSON.parse(context.stdout), response);
+				}
+			);
 	});
 });
