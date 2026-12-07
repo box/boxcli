@@ -35,6 +35,7 @@ Among other features, Box CLI includes the following functionality:
     - [Linux Installation](#linux-installation)
     - [Automatic Migration](#automatic-migration)
     - [Data Location](#data-location)
+  - [Post-Quantum TLS](#post-quantum-tls)
   - [Usage](#usage)
 - [Command Topics](#command-topics)
   - [Questions, Bugs, and Feature Requests?](#questions-bugs-and-feature-requests)
@@ -149,6 +150,16 @@ When you upgrade to a version with secure storage support:
 
 - **Secure Storage**: Credentials stored in your OS keychain/credential manager
 - **Fallback (if secure storage unavailable)**: `~/.box/box_environments.json` and `~/.box/{environment}_token_cache.json`
+
+## Post-Quantum TLS
+The CLI negotiates hybrid post-quantum key exchange (`X25519MLKEM768`) with Box over TLS 1.3 whenever its Node.js runtime supports it. No CLI configuration is needed.
+
+- **Windows & macOS installers and `.tar.gz` archives** bundle their own Node.js runtime and support post-quantum key exchange starting with Box CLI 4.11.1, regardless of the Node.js or OS installed on your machine.
+- **npm install (`@box/cli`)** uses the Node.js installed on your machine, so support depends on that Node.js version.
+
+Make sure `NODE_OPTIONS` in your shell or wrapper scripts does not pass `--tls-max-v1.2`, which limits connections to TLS 1.2.
+
+For details and how to verify negotiation, see the [post-quantum TLS guide](https://developer.box.com/guides/security/post-quantum-tls/).
 
 ## Usage
 
