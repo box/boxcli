@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file. See [standa
 ### [4.11.1](https://github.com/box/boxcli/compare/v4.11.0...v4.11.1) (2026-12-07)
 
 
+### Platform and Packaging Updates
+
+* Pin bundled Node.js to `22.23.4` (OpenSSL 3.5+) in all tarballs and installers for post-quantum TLS (`X25519MLKEM768`) ([#757](https://github.com/box/boxcli/pull/757)) ([79b274c](https://github.com/box/boxcli/commit/79b274c091b61a44e72f874d52d5a4d9f5a4c75a))
+* **macOS requirement:** macOS tarballs (`darwin-x64`, `darwin-arm64`) now require **macOS 11 or later** (macOS installers already required macOS 11; npm users are unaffected and `engines.node` remains `>=18.0.0`)
+
 ## [4.11.0](https://github.com/box/boxcli/compare/v4.10.1...v4.11.0) (2026-12-04)
 
 
