@@ -1,0 +1,33 @@
+{
+    "id": "1234",
+    "type": "ai_agent",
+    "origin": "CUSTOM",
+    "name": "Contracts assistant",
+    "access_state": "enabled",
+    "created_by": {
+        "id": "11446498",
+        "type": "user"
+    },
+    "created_at": "2026-02-18T09:12:45.000Z",
+    "modified_by": {
+        "id": "11446498",
+        "type": "user"
+    },
+    "modified_at": "2026-02-18T09:12:45.000Z",
+    "ask": {
+        "type": "ai_agent_ask",
+        "access_state": "enabled",
+        "description": "Answers questions about contracts",
+        "custom_instructions": null,
+        "basic_text": {
+            "model": "azure__openai__gpt_4o_mini",
+            "num_tokens_for_completion": 8400,
+            "llm_endpoint_params": {
+                "type": "openai_params",
+                "temperature": 0.5
+            },
+            "is_custom_instructions_included": false,
+            "warnings": []
+        }
+    }
+}

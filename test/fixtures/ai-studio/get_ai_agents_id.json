@@ -1,0 +1,124 @@
+{
+    "id": "1234",
+    "type": "ai_agent",
+    "origin": "CUSTOM",
+    "name": "Contracts assistant",
+    "access_state": "enabled_for_selected_users",
+    "created_by": {
+        "id": "11446498",
+        "type": "user"
+    },
+    "created_at": "2026-02-18T09:12:45.000Z",
+    "modified_by": {
+        "id": "11446498",
+        "type": "user"
+    },
+    "modified_at": "2026-04-10T14:28:11.000Z",
+    "icon_reference": "https://cdn01.boxcdn.net/app-assets/aistudio/avatars/logo_legal.png",
+    "allowed_entities": [
+        {
+            "id": "11446498",
+            "type": "user"
+        },
+        {
+            "id": "22334455",
+            "type": "group"
+        }
+    ],
+    "ask": {
+        "type": "ai_agent_ask",
+        "access_state": "enabled",
+        "description": "Answers questions about contracts",
+        "custom_instructions": "Cite the clause you rely on",
+        "suggested_questions": ["When does this contract expire?"],
+        "long_text": {
+            "model": "azure__openai__gpt_4o_mini",
+            "num_tokens_for_completion": 8400,
+            "llm_endpoint_params": {
+                "type": "openai_params",
+                "temperature": 0,
+                "top_p": 1,
+                "frequency_penalty": 0,
+                "presence_penalty": 0,
+                "stop": null
+            },
+            "system_message": "You are a helpful assistant for legal documents",
+            "prompt_template": "Answer {user_question} using {content}",
+            "is_custom_instructions_included": false,
+            "embeddings": {
+                "model": "azure__openai__text_embedding_ada_002",
+                "strategy": {
+                    "id": "basic",
+                    "num_tokens_per_chunk": 64
+                }
+            },
+            "warnings": []
+        },
+        "basic_text": {
+            "model": "google__gemini_2_0_flash_001",
+            "num_tokens_for_completion": 8400,
+            "llm_endpoint_params": {
+                "type": "google_params",
+                "temperature": 0.2,
+                "top_p": 0.9,
+                "top_k": 40
+            },
+            "system_message": "You are a helpful assistant for legal documents",
+            "prompt_template": "Answer {user_question} using {content}",
+            "is_custom_instructions_included": false,
+            "warnings": []
+        },
+        "spreadsheet": {
+            "model": "aws__claude_3_7_sonnet",
+            "num_tokens_for_completion": 8400,
+            "llm_endpoint_params": {
+                "type": "aws_params",
+                "temperature": 0.5,
+                "top_p": 1
+            },
+            "warnings": []
+        }
+    },
+    "text_gen": {
+        "type": "ai_agent_text_gen",
+        "access_state": "disabled",
+        "description": "Drafts contract summaries",
+        "suggested_questions": [],
+        "basic_gen": {
+            "model": "ibm__llama_3_2_90b_vision_instruct",
+            "num_tokens_for_completion": 12000,
+            "llm_endpoint_params": {
+                "type": "ibm_params",
+                "temperature": 0.3,
+                "top_p": 0.8,
+                "top_k": 20
+            },
+            "system_message": "You draft concise summaries. Today is {current_date}",
+            "prompt_template": "Write {user_question}",
+            "content_template": "---{content}---",
+            "is_custom_instructions_included": false,
+            "embeddings": {
+                "model": "azure__openai__text_embedding_ada_002",
+                "strategy": {
+                    "id": "basic",
+                    "num_tokens_per_chunk": 64
+                }
+            },
+            "warnings": []
+        }
+    },
+    "extract": {
+        "type": "ai_agent_extract",
+        "access_state": "enabled",
+        "description": "Extracts contract parties and dates",
+        "custom_instructions": null,
+        "basic_text": {
+            "model": "azure__openai__gpt_4o_mini",
+            "num_tokens_for_completion": 8400,
+            "system_message": "Extract the requested fields",
+            "prompt_template": "Extract {user_question} from {content}",
+            "is_custom_instructions_included": false,
+            "warnings": []
+        }
+    }
+}
