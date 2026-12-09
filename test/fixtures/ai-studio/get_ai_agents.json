@@ -1,0 +1,40 @@
+{
+    "limit": 1000,
+    "entries": [
+        {
+            "id": "1234",
+            "type": "ai_agent",
+            "origin": "CUSTOM",
+            "name": "Contracts assistant",
+            "access_state": "enabled",
+            "created_by": {
+                "id": "11446498",
+                "type": "user"
+            },
+            "created_at": "2026-02-18T09:12:45.000Z",
+            "modified_by": {
+                "id": "11446498",
+                "type": "user"
+            },
+            "modified_at": "2026-04-10T14:28:11.000Z",
+            "icon_reference": "https://cdn01.boxcdn.net/app-assets/aistudio/avatars/logo_legal.png",
+            "ask": {
+                "type": "ai_agent_ask",
+                "access_state": "enabled",
+                "description": "Answers questions about contracts"
+            }
+        },
+        {
+            "id": "5678",
+            "type": "ai_agent",
+            "origin": "BOX_DEFAULT",
+            "name": "Box AI",
+            "access_state": "enabled",
+            "extract": {
+                "type": "ai_agent_extract",
+                "access_state": "enabled",
+                "description": "Extracts metadata from documents"
+            }
+        }
+    ]
+}
