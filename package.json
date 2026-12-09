@@ -118,6 +118,9 @@
 			"@oclif/plugin-version"
 		],
 		"topics": {
+			"ai-studio": {
+				"description": "Manage Box AI Studio agents"
+			},
 			"autocomplete": {
 				"description": "Display autocomplete installation instructions"
 			},

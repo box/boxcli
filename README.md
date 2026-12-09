@@ -201,6 +201,7 @@ Avatar URL: 'https://app.box.com/api/avatar/large/77777'
 # Command Topics
 
 * [`box ai`](docs/ai.md) - Sends a request to supported LLMs using Box AI. This is intended for direct use, not by AI agents.
+* [`box ai-studio`](docs/ai-studio.md) - Manage Box AI Studio agents
 * [`box autocomplete`](docs/autocomplete.md) - Display autocomplete installation instructions
 * [`box collaboration-allowlist`](docs/collaboration-allowlist.md) - List collaboration allowlist entries
 * [`box collaborations`](docs/collaborations.md) - Manage collaborations
