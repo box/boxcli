@@ -2718,7 +2718,7 @@ describe('Files', function () {
 				let downloadContent = fs.readFileSync(downloadedFilePath);
 				let expectedContent = fs.readFileSync(testFilePath);
 				fs.unlinkSync(downloadedFilePath);
-				fs.rmdirSync(destination, { recursive: true, force: true });
+				fs.rmSync(destination, { recursive: true, force: true });
 
 				assert.ok(downloadContent.equals(expectedContent));
 				assert.equal(context.stdout, downloadStatusFixture);
