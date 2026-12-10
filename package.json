@@ -27,7 +27,7 @@
 	},
 	"bugs": "https://github.com/box/boxcli/issues",
 	"dependencies": {
-		"@discoveryjs/json-ext": "^0.5.7",
+		"@discoveryjs/json-ext": "^1.1.0",
 		"@github/keytar": "^7.10.6",
 		"@oclif/core": "^4.8.0",
 		"@oclif/plugin-autocomplete": "^3.2.39",

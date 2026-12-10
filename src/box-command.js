@@ -34,7 +34,7 @@ const PaginationUtilities = require('./pagination-utils');
 const utils = require('./util');
 const pkg = require('../package.json');
 const inquirer = require('./inquirer');
-const { stringifyStream } = require('@discoveryjs/json-ext');
+const { stringifyChunked } = require('@discoveryjs/json-ext');
 const progress = require('cli-progress');
 const secureStorage = require('./secure-storage');
 
@@ -1268,7 +1268,9 @@ class BoxCommand extends Command {
 		formattedOutputData = removeUndefinedValues(formattedOutputData);
 
 		if (outputFormat === 'json') {
-			stringifiedOutput = stringifyStream(formattedOutputData, null, 4);
+			stringifiedOutput = stream.Readable.from(
+				stringifyChunked(formattedOutputData, null, 4)
+			);
 
 			let appendNewLineTransform = new Transform({
 				transform(chunk, encoding, callback) {
