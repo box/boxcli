@@ -86,6 +86,176 @@ describe('BoxCommand', function () {
 		});
 	});
 
+	describe('Environment selection', function () {
+		const environmentsObj = {
+			default: 'prod',
+			environments: {
+				prod: { name: 'prod', authMethod: 'jwt' },
+				staging: { name: 'staging', authMethod: 'ccg' },
+			},
+		};
+
+		describe('_withSelectedEnvironment()', function () {
+			let cmd;
+
+			beforeEach(function () {
+				cmd = new BoxCommand([], {});
+			});
+
+			it('should return environments unchanged when no environment is selected', function () {
+				cmd.flags = {};
+				assert.strictEqual(
+					cmd._withSelectedEnvironment(environmentsObj),
+					environmentsObj
+				);
+			});
+
+			it('should override the default environment without mutating the stored object', function () {
+				cmd.flags = { environment: 'staging' };
+				const result = cmd._withSelectedEnvironment(environmentsObj);
+				assert.equal(result.default, 'staging');
+				assert.strictEqual(
+					result.environments,
+					environmentsObj.environments
+				);
+				assert.equal(environmentsObj.default, 'prod');
+			});
+
+			it('should throw a helpful error for an unknown environment', function () {
+				cmd.flags = { environment: 'nope' };
+				assert.throws(
+					() => cmd._withSelectedEnvironment(environmentsObj),
+					'Environment "nope" not found. Available environments: prod, staging'
+				);
+			});
+		});
+
+		test.stub(BoxCommand.prototype, 'getEnvironments', (stub) => stub.resolves(environmentsObj)
+		)
+			.stderr()
+			.command(['users:get', 'me', '--environment=missing'])
+			.it('should fail fast when --environment names an unknown environment', (context) => {
+				assert.include(context.stderr, 'Environment "missing" not found');
+			});
+
+		test.env({ BOX_ENVIRONMENT: 'from-env-var' })
+			.stub(BoxCommand.prototype, 'getEnvironments', (stub) => stub.resolves(environmentsObj)
+			)
+			.stderr()
+			.command(['users:get', 'me'])
+			.it('should read the environment from BOX_ENVIRONMENT', (context) => {
+				assert.include(
+					context.stderr,
+					'Environment "from-env-var" not found'
+				);
+			});
+	});
+
+	describe('OAuth token handling with --environment', function () {
+		const CLITokenCache = require('../src/token-cache');
+		const oauthEnvironments = {
+			default: 'prod',
+			environments: {
+				prod: {
+					name: 'prod',
+					authMethod: 'oauth20',
+					clientId: 'prod-id',
+					clientSecret: 'prod-secret',
+				},
+				staging: {
+					name: 'staging',
+					authMethod: 'oauth20',
+					clientId: 'staging-id',
+					clientSecret: 'staging-secret',
+				},
+			},
+		};
+		let readEnvironments;
+		let writes;
+		let acquiredAtMS;
+
+		beforeEach(function () {
+			readEnvironments = [];
+			writes = [];
+			acquiredAtMS = Date.now();
+			sandbox
+				.stub(BoxCommand.prototype, 'getEnvironments')
+				.resolves(oauthEnvironments);
+			sandbox.stub(CLITokenCache.prototype, 'read').callsFake(function (
+				callback
+			) {
+				readEnvironments.push(this.environmentName);
+				callback(null, {
+					accessToken: `access-${this.environmentName}`,
+					refreshToken: `refresh-${this.environmentName}`,
+					accessTokenTTLMS: 3_600_000,
+					acquiredAtMS,
+				});
+			});
+			sandbox.stub(CLITokenCache.prototype, 'write').callsFake(function (
+				tokenInfo,
+				callback
+			) {
+				writes.push({ env: this.environmentName, tokenInfo });
+				callback();
+			});
+		});
+
+		test.nock(TEST_API_ROOT, (api) =>
+			api
+				.get('/2.0/users/me')
+				.matchHeader('Authorization', 'Bearer access-staging')
+				.reply(200, {})
+		)
+			.stdout()
+			.command(['users:get', 'me', '--environment=staging'])
+			.it(
+				'should read tokens from the selected environment token cache',
+				() => {
+					assert.deepEqual([...new Set(readEnvironments)], ['staging']);
+				}
+			);
+
+		test.do(() => {
+			// Token acquired two hours ago, so it has expired and must be refreshed
+			acquiredAtMS = Date.now() - 7_200_000;
+		})
+			.nock(TEST_API_ROOT, (api) =>
+				api
+					.post(
+						'/oauth2/token',
+						(body) =>
+							body.grant_type === 'refresh_token' &&
+							body.refresh_token === 'refresh-staging' &&
+							body.client_id === 'staging-id'
+					)
+					.reply(200, {
+						access_token: 'new-access-staging',
+						refresh_token: 'new-refresh-staging',
+						expires_in: 3600,
+						token_type: 'bearer',
+					})
+					.get('/2.0/users/me')
+					.matchHeader('Authorization', 'Bearer new-access-staging')
+					.reply(200, {})
+			)
+			.stdout()
+			.command(['users:get', 'me', '--environment=staging'])
+			.it(
+				'should refresh with the selected environment app and store tokens in its cache',
+				() => {
+					assert.isNotEmpty(writes);
+					for (const write of writes) {
+						assert.equal(write.env, 'staging');
+					}
+					assert.equal(
+						writes.at(-1).tokenInfo.refreshToken,
+						'new-refresh-staging'
+					);
+				}
+			);
+	});
+
 	describe('normalizeDateString()', function () {
 		beforeEach(function () {
 			// Start clocks at 2018-07-13T12:00:00 UTC for all tests
