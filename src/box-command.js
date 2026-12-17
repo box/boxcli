@@ -460,7 +460,9 @@ class BoxCommand extends Command {
 		let asUser = bulkData.find((o) => o.fieldKey === 'as-user') || {};
 		if (!_.isEmpty(asUser)) {
 			if (_.isNil(asUser.value)) {
-				let environmentsObj = await this.getEnvironments();
+				let environmentsObj = this._withSelectedEnvironment(
+					await this.getEnvironments()
+				);
 				if (environmentsObj.default) {
 					let environment =
 						environmentsObj.environments[environmentsObj.default];
@@ -760,7 +762,9 @@ class BoxCommand extends Command {
 		if (this.constructor.noClient) {
 			return null;
 		}
-		let environmentsObj = await this.getEnvironments();
+		let environmentsObj = this._withSelectedEnvironment(
+			await this.getEnvironments()
+		);
 		const environment =
 			environmentsObj.environments[environmentsObj.default] || {};
 		const { authMethod } = environment;
@@ -931,7 +935,9 @@ class BoxCommand extends Command {
 		if (this.constructor.noClient) {
 			return null;
 		}
-		let environmentsObj = await this.getEnvironments();
+		let environmentsObj = this._withSelectedEnvironment(
+			await this.getEnvironments()
+		);
 		const environment =
 			environmentsObj.environments[environmentsObj.default] || {};
 		const { authMethod } = environment;
@@ -1921,6 +1927,32 @@ class BoxCommand extends Command {
 	}
 
 	/**
+	 * Apply a per-command environment override (--environment flag or
+	 * BOX_ENVIRONMENT env var) to the environments object. Returns a shallow
+	 * copy so the override is never persisted by updateEnvironments().
+	 *
+	 * @param {Object} environmentsObj The environments object from getEnvironments()
+	 * @returns {Object} Environments object whose `default` is the environment to use
+	 * @private
+	 */
+	_withSelectedEnvironment(environmentsObj) {
+		const selected = this.flags && this.flags.environment;
+		if (!selected) {
+			return environmentsObj;
+		}
+		if (!environmentsObj.environments[selected]) {
+			const available = Object.keys(environmentsObj.environments);
+			throw new BoxCLIError(
+				`Environment "${selected}" not found. Available environments: ${
+					available.length > 0 ? available.join(', ') : '(none)'
+				}`
+			);
+		}
+		DEBUG.init('Overriding default environment with %s', selected);
+		return { ...environmentsObj, default: selected };
+	}
+
+	/**
 	 * Read the current set of environments from disk
 	 *
 	 * @returns {Object} The parsed environment information
@@ -2220,6 +2252,11 @@ BoxCommand.flags = {
 		description: 'Provide a token to perform this call',
 	}),
 	'as-user': Flags.string({ description: 'Provide an ID for a user' }),
+	environment: Flags.string({
+		description:
+			'Name of the configured environment to use for this command, instead of the current default environment',
+		env: 'BOX_ENVIRONMENT',
+	}),
 	// @NOTE: This flag is not read anywhere directly; the chalk library automatically turns off color when it's passed
 	'no-color': Flags.boolean({
 		description: 'Turn off colors for logging',

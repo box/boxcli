@@ -86,6 +86,71 @@ describe('BoxCommand', function () {
 		});
 	});
 
+	describe('Environment selection', function () {
+		const environmentsObj = {
+			default: 'prod',
+			environments: {
+				prod: { name: 'prod', authMethod: 'jwt' },
+				staging: { name: 'staging', authMethod: 'ccg' },
+			},
+		};
+
+		describe('_withSelectedEnvironment()', function () {
+			let cmd;
+
+			beforeEach(function () {
+				cmd = new BoxCommand([], {});
+			});
+
+			it('should return environments unchanged when no environment is selected', function () {
+				cmd.flags = {};
+				assert.strictEqual(
+					cmd._withSelectedEnvironment(environmentsObj),
+					environmentsObj
+				);
+			});
+
+			it('should override the default environment without mutating the stored object', function () {
+				cmd.flags = { environment: 'staging' };
+				const result = cmd._withSelectedEnvironment(environmentsObj);
+				assert.equal(result.default, 'staging');
+				assert.strictEqual(
+					result.environments,
+					environmentsObj.environments
+				);
+				assert.equal(environmentsObj.default, 'prod');
+			});
+
+			it('should throw a helpful error for an unknown environment', function () {
+				cmd.flags = { environment: 'nope' };
+				assert.throws(
+					() => cmd._withSelectedEnvironment(environmentsObj),
+					'Environment "nope" not found. Available environments: prod, staging'
+				);
+			});
+		});
+
+		test.stub(BoxCommand.prototype, 'getEnvironments', (stub) => stub.resolves(environmentsObj)
+		)
+			.stderr()
+			.command(['users:get', 'me', '--environment=missing'])
+			.it('should fail fast when --environment names an unknown environment', (context) => {
+				assert.include(context.stderr, 'Environment "missing" not found');
+			});
+
+		test.env({ BOX_ENVIRONMENT: 'from-env-var' })
+			.stub(BoxCommand.prototype, 'getEnvironments', (stub) => stub.resolves(environmentsObj)
+			)
+			.stderr()
+			.command(['users:get', 'me'])
+			.it('should read the environment from BOX_ENVIRONMENT', (context) => {
+				assert.include(
+					context.stderr,
+					'Environment "from-env-var" not found'
+				);
+			});
+	});
+
 	describe('normalizeDateString()', function () {
 		beforeEach(function () {
 			// Start clocks at 2018-07-13T12:00:00 UTC for all tests
