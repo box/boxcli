@@ -72,3 +72,57 @@ describe('Configure environments masking', function () {
 			}
 		);
 });
+
+describe('Configure environments switch-user with --environment', function () {
+	let sandbox;
+	let updateEnvironmentsStub;
+	let environmentsObj;
+
+	beforeEach(function () {
+		sandbox = sinon.createSandbox();
+		environmentsObj = {
+			default: 'prod',
+			environments: {
+				prod: { name: 'prod', useDefaultAsUser: false },
+				staging: { name: 'staging', useDefaultAsUser: false },
+			},
+		};
+		sandbox
+			.stub(BoxCommand.prototype, 'getEnvironments')
+			.callsFake(() => Promise.resolve(environmentsObj));
+		updateEnvironmentsStub = sandbox
+			.stub(BoxCommand.prototype, 'updateEnvironments')
+			.resolves();
+	});
+
+	afterEach(function () {
+		sandbox.restore();
+	});
+
+	test.stderr()
+		.command([
+			'configure:environments:switch-user',
+			'12345',
+			'--environment=staging',
+		])
+		.it(
+			'should update the selected environment and keep the stored default',
+			() => {
+				const saved = updateEnvironmentsStub.firstCall.args[0];
+				assert.equal(saved.default, 'prod');
+				assert.equal(saved.environments.staging.defaultAsUserId, '12345');
+				assert.isTrue(saved.environments.staging.useDefaultAsUser);
+				assert.isFalse(saved.environments.prod.useDefaultAsUser);
+			}
+		);
+
+	test.env({ BOX_ENVIRONMENT: 'staging' })
+		.stderr()
+		.command(['configure:environments:switch-user', '12345'])
+		.it('should honor BOX_ENVIRONMENT', () => {
+			const saved = updateEnvironmentsStub.firstCall.args[0];
+			assert.equal(saved.default, 'prod');
+			assert.equal(saved.environments.staging.defaultAsUserId, '12345');
+			assert.isUndefined(saved.environments.prod.defaultAsUserId);
+		});
+});

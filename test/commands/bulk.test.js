@@ -26,6 +26,26 @@ describe('Bulk', function () {
 		),
 		jsonOutput = getFixture('output/bulk_output_json.txt');
 
+	describe('Environment selection', function () {
+		test.stderr()
+			.command([
+				'collaborations:add',
+				'--previewer',
+				`--login=${login}`,
+				`--bulk-file-path=${path.join(__dirname, '../fixtures/bulk/input_environment.csv')}`,
+				'--token=test',
+			])
+			.it(
+				'should reject a per-entry environment before running any entry',
+				(context) => {
+					assert.include(
+						context.stderr,
+						'Selecting an environment per bulk entry is not supported'
+					);
+				}
+			);
+	});
+
 	describe('CSV Input', function () {
 		let inputFilePath = path.join(
 				__dirname,

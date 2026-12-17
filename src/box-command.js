@@ -363,6 +363,17 @@ class BoxCommand extends Command {
 			this.flags['bulk-file-path'],
 			fieldMapping
 		);
+		if (
+			bulkCalls.some((bulkData) =>
+				bulkData.some(
+					(o) => o.fieldKey === 'environment' && !_.isNil(o.value)
+				)
+			)
+		) {
+			throw new BoxCLIError(
+				'Selecting an environment per bulk entry is not supported. Pass --environment on the command line instead.'
+			);
+		}
 		let bulkEntryIndex = 0;
 		let progressBar = new progress.Bar({
 			format: '[{bar}] {percentage}% | {value}/{total}',

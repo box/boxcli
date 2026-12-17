@@ -9,8 +9,16 @@ class EnvironmentsSwitchUserCommand extends BoxCommand {
 		const { flags, args } = await this.parse(EnvironmentsSwitchUserCommand);
 
 		let environmentsObject = await this.getEnvironments();
-		let environment =
-			environmentsObject.environments[environmentsObject.default];
+		// Honor --environment / BOX_ENVIRONMENT. The selected copy shares the
+		// same environments map, so edits below are persisted as usual while
+		// the stored default stays unchanged.
+		const selected = this._withSelectedEnvironment(environmentsObject);
+		let environment = selected.environments[selected.default];
+		if (!environment) {
+			throw new Error(
+				'No current environment found. Use --environment or set a default environment.'
+			);
+		}
 
 		if (flags.default && !args.userID) {
 			environment.useDefaultAsUser = false;
