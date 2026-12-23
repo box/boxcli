@@ -1,0 +1,71 @@
+{
+	"limit": 1000,
+	"entries": [
+		{
+			"id": "55501",
+			"type": "docgen_job",
+			"external_id": "order-1",
+			"batch": {
+				"id": "12345",
+				"type": "docgen_batch"
+			},
+			"template_file": {
+				"id": "11111",
+				"type": "file"
+			},
+			"template_file_version": {
+				"id": "22222",
+				"type": "file_version"
+			},
+			"output_file": {
+				"id": "44401",
+				"type": "file"
+			},
+			"output_file_version": {
+				"id": "66601",
+				"type": "file_version"
+			},
+			"status": "completed",
+			"output_type": "pdf",
+			"failures": null,
+			"created_at": "2026-12-01T10:15:00-08:00",
+			"created_by": {
+				"id": "33333",
+				"type": "user"
+			},
+			"enterprise": {
+				"id": "77777",
+				"type": "enterprise"
+			},
+			"source": "api"
+		},
+		{
+			"id": "55600",
+			"type": "docgen_job",
+			"batch": {
+				"id": "12399",
+				"type": "docgen_batch"
+			},
+			"template_file": {
+				"id": "11199",
+				"type": "file"
+			},
+			"template_file_version": {
+				"id": "22299",
+				"type": "file_version"
+			},
+			"status": "pending",
+			"output_type": "docx",
+			"created_at": "2026-12-02T08:00:00-08:00",
+			"created_by": {
+				"id": "33333",
+				"type": "user"
+			},
+			"enterprise": {
+				"id": "77777",
+				"type": "enterprise"
+			},
+			"source": "api"
+		}
+	]
+}

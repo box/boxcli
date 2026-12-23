@@ -38,7 +38,7 @@
 		"@oclif/table": "0.5.4",
 		"@octokit/rest": "^22.0.0",
 		"archiver": "^8.0.0",
-		"box-node-sdk": "^4.20.0",
+		"box-node-sdk": "^4.22.1",
 		"chalk": "^2.4.1",
 		"cli-progress": "^2.1.0",
 		"csv": "^6.3.3",
@@ -135,6 +135,9 @@
 			},
 			"configure:environments": {
 				"description": "Manage your CLI environments"
+			},
+			"docgen": {
+				"description": "Generate documents with Box Doc Gen and track their batches and jobs"
 			},
 			"files": {
 				"description": "Manage files"
