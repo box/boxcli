@@ -1,0 +1,28 @@
+{
+	"id": "55501",
+	"type": "docgen_job",
+	"external_id": "order-1",
+	"batch": {
+		"id": "12345",
+		"type": "docgen_batch"
+	},
+	"template_file": {
+		"id": "11111",
+		"type": "file"
+	},
+	"template_file_version": {
+		"id": "22222",
+		"type": "file_version"
+	},
+	"output_file": {
+		"id": "44401",
+		"type": "file"
+	},
+	"output_file_version": {
+		"id": "66601",
+		"type": "file_version"
+	},
+	"status": "completed",
+	"output_type": "pdf",
+	"failures": null
+}

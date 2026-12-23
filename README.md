@@ -220,6 +220,7 @@ Avatar URL: 'https://app.box.com/api/avatar/large/77777'
 * [`box comments`](docs/comments.md) - Manage comments on files
 * [`box configure`](docs/configure.md) - Configure the Box CLI
 * [`box device-pins`](docs/device-pins.md) - List all the device pins for your enterprise
+* [`box docgen`](docs/docgen.md) - Generate documents with Box Doc Gen and track their batches and jobs
 * [`box events`](docs/events.md) - Get events
 * [`box file-requests`](docs/file-requests.md) - Copies existing file request to new folder
 * [`box files`](docs/files.md) - Manage files
